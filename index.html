@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kobo Fresh Shop — Nigerian Food Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="topnav">
+  <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+  <div class="logo" onclick="showPage('home')">
+    <img src="images/logo.png" alt="Kobo Fresh Shop logo" style="width:38px;height:38px;border-radius:8px;object-fit:cover;background:#fff"/>
+    <div class="logo-text">Kobo Fresh Shop<span class="logo-sub">Nigerian Food Market</span></div>
+  </div>
+  <div class="nav-search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Search products..." id="globalSearch" oninput="doSearch(this.value)"/>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" title="Wishlist"><i class="fas fa-heart"></i></button>
+    <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="nbadge" id="cartBadge">0</span>
+    </button>
+    <span class="cart-nav-total" id="cartNavTotal">₦0</span>
+    <div id="navAuthArea"></div>
+  </div>
+</nav>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="pg-home" class="page active">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h3>Categories</h3>
+        <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="sidebarBody"></div>
+    </aside>
+    <main class="main">
+      <div class="promo-bar" id="promoBar">
+        <span>🎉 First order: use code <strong>KOBO15</strong> for 15% off &nbsp;·&nbsp; 🚚 Free delivery over ₦20,000</span>
+        <button onclick="document.getElementById('promoBar').style.display='none'">✕</button>
+      </div>
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-tag">🇳🇬 Authentic Nigerian Flavours</span>
+          <h1>Your Favourite <span>Nigerian Foods</span> — Delivered Fresh</h1>
+          <p>Frozen chicken, goat meat, egusi, stockfish, palm oil — sourced fresh, delivered to your door.</p>
+          <div class="hero-btns">
+            <button class="btn-green" onclick="document.getElementById('shopSections').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+            <button class="btn-ghost" onclick="showPage('auth','register')">Create Account</button>
+          </div>
+          <div class="hero-stats">
+            <div><div class="hstat-num">500+</div><div class="hstat-lbl">Products</div></div>
+            <div><div class="hstat-num">24hr</div><div class="hstat-lbl">Delivery</div></div>
+            <div><div class="hstat-num">4.9★</div><div class="hstat-lbl">Rating</div></div>
+          </div>
+        </div>
+        <div class="hero-cards" id="heroCards"></div>
+      </div>
+      <div class="deals-banner" style="margin:20px 20px 0">
+        <div><h2>🔥 Hot Deals — Up to 35% Off!</h2><p>Limited time offers on top Nigerian foods</p></div>
+        <button class="deals-cta" onclick="document.getElementById('hotDealsSection').scrollIntoView({behavior:'smooth'})">Shop Hot Deals →</button>
+      </div>
+      <div id="searchSection" style="display:none;padding:18px 20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div><div style="font-family:'Playfair Display',serif;font-size:20px">Search Results</div><div style="font-size:12px;color:var(--muted)" id="searchSub"></div></div>
+          <button class="see-all-link" onclick="clearSearch()">✕ Clear</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px" id="searchGrid"></div>
+      </div>
+      <div id="shopSections"></div>
+      <div id="hotDealsSection" style="padding:20px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-top:10px;border-top:2px solid var(--border)">
+          <div style="width:38px;height:38px;border-radius:10px;background:#fdeaea;display:flex;align-items:center;justify-content:center;font-size:18px">🔥</div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:20px">Hot Deals</div><div style="font-size:11px;color:var(--muted)">Best prices on popular items today</div></div>
+        </div>
+        <div class="deals-grid" style="padding:0" id="hotDealsGrid"></div>
+      </div>
+      <footer>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo"><img src="images/logo.png" alt="Kobo Fresh Shop logo" style="width:38px;height:38px;border-radius:8px;object-fit:cover;background:#fff"/><div class="logo-text" style="color:#fff">Kobo Fresh Shop<span class="logo-sub" style="display:block">Nigerian Food Market</span></div></div>
+            <p><strong>Ever Prime LTD</strong><br/>Shop E9 Mpape Old Market, Mpape Abuja, Nigeria<br/>Email: Everprimelimited@gmail.com</p>
+          </div>
+          <div class="footer-col"><h4>Shop</h4><a>Frozen Foods</a><a>Meat & Poultry</a><a>Seafood</a><a>Vegetables</a><a>Spices</a></div>
+          <div class="footer-col"><h4>Contact</h4><a href="tel:+2347013172452">Phone: +2347013172452</a><a href="https://wa.me/2347013172452" target="_blank">WhatsApp: +2347013172452</a><a href="mailto:Everprimelimited@gmail.com">Everprimelimited@gmail.com</a><a href="https://www.instagram.com/everprimelimited/" target="_blank">Instagram</a></div>
+          <div class="footer-col"><h4>Account</h4><a onclick="showPage('auth','login')">Login</a><a onclick="showPage('auth','register')">Register</a><a onclick="showPage('profile')">My Profile</a><a>My Orders</a></div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 Kobo Fresh Shop · Ever Prime LTD. All rights reserved.</span><span>📞 +2347013172452</span></div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ===== CATEGORY PAGE ===== -->
+<div id="pg-category" class="page">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar2">
+      <div class="sidebar-head">
+        <h3>Categories</h3>
+        <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="sidebarBody2"></div>
+    </aside>
+    <main class="main">
+      <div class="catpage-hero" id="catHero">
+        <div>
+          <div class="breadcrumb"><a onclick="showPage('home')">Home</a><i class="fas fa-chevron-right" style="font-size:9px"></i><span id="catBreadcrumb"></span></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+            <div class="catpage-hero-icon" id="catHeroIcon"></div>
+            <div><h1 id="catHeroTitle"></h1><p id="catHeroDesc"></p></div>
+          </div>
+        </div>
+        <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+      <div class="catpage-toolbar">
+        <div class="filter-chips" id="catFilters"></div>
+        <select class="sort-sel" onchange="sortCat(this.value)">
+          <option value="">Sort: Default</option>
+          <option value="asc">Price: Low → High</option>
+          <option value="desc">Price: High → Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div id="pg-product" class="page">
+  <div style="background:var(--g4);padding:12px 24px;display:flex;align-items:center;gap:8px;font-size:12.5px;flex-wrap:wrap">
+    <a style="color:var(--g2);cursor:pointer;font-weight:500" onclick="showPage('home')">Home</a>
+    <i class="fas fa-chevron-right" style="font-size:9px;color:var(--muted)"></i>
+    <a style="color:var(--g2);cursor:pointer;font-weight:500" id="pdpCatCrumb" onclick="pdpBackCat()"></a>
+    <i class="fas fa-chevron-right" style="font-size:9px;color:var(--muted)"></i>
+    <span style="color:var(--dark);font-weight:600" id="pdpNameCrumb"></span>
+    <button class="back-btn" style="margin-left:auto;background:var(--g4);color:var(--g2);border:1px solid var(--border)" onclick="pdpBackCat()"><i class="fas fa-arrow-left"></i> Back to Category</button>
+  </div>
+  <div class="pdp-layout">
+    <div class="pdp-gallery" id="pdpGallery"></div>
+    <div class="pdp-info" id="pdpInfo"></div>
+  </div>
+  <div class="pdp-full">
+    <div class="pdp-tabs">
+      <button class="pdp-tab active" onclick="pdpTab(this,'desc')">Description</button>
+      <button class="pdp-tab" onclick="pdpTab(this,'nutr')">Nutritional Info</button>
+      <button class="pdp-tab" onclick="pdpTab(this,'store')">Storage & Use</button>
+      <button class="pdp-tab" onclick="pdpTab(this,'delivery')">Delivery Info</button>
+    </div>
+    <div id="pdpTabContent"></div>
+    <div style="margin-top:30px">
+      <div class="pdp-section-title">✨ You May Also Like</div>
+      <div class="pdp-related-row" id="pdpRelated"></div>
+    </div>
+    <div style="margin-top:28px">
+      <div class="pdp-section-title">🔥 Hot Selling Products</div>
+      <div class="pdp-related-row" id="pdpHotRow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH PAGE ===== -->
+<div id="pg-auth" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-card-top">
+        <img src="images/logo.png" alt="Kobo Fresh Shop logo" class="auth-logo-big" style="object-fit:cover;background:#fff"/>
+        <h2>Welcome to Kobo Fresh Shop</h2>
+        <p>Nigeria's freshest food market online</p>
+        <div class="auth-tabs-row">
+          <button class="atab active" id="atab-login" onclick="switchAuthTab('login')">Login</button>
+          <button class="atab" id="atab-register" onclick="switchAuthTab('register')">Register</button>
+        </div>
+      </div>
+      <div class="auth-card-body">
+        <!-- LOGIN -->
+        <div class="apanel active" id="apanel-login">
+          <div class="fg"><label>Email Address</label><input type="email" id="lEmail" placeholder="you@example.com"/></div>
+          <div class="fg"><label>Password</label><input type="password" id="lPass" placeholder="Your password"/></div>
+          <button class="auth-submit-btn" onclick="doLogin()">Login to My Account</button>
+          <div class="or-line">or continue with</div>
+          <div class="social-row">
+            <button class="social-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+            <button class="social-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
+          </div>
+          <div class="auth-note">No account? <a onclick="switchAuthTab('register')">Register here</a> · <a onclick="showPage('home')" style="color:var(--muted)">← Back to Shop</a></div>
+        </div>
+        <!-- REGISTER -->
+        <div class="apanel" id="apanel-register">
+          <div class="fg-row">
+            <div class="fg"><label>First Name</label><input type="text" id="rFirst" placeholder="John"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" id="rLast" placeholder="Doe"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" id="rEmail" placeholder="you@example.com"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" id="rPhone" placeholder="+2347013172452"/></div>
+          <div class="fg-row">
+            <div class="fg"><label>Password</label><input type="password" id="rPass" placeholder="Create password"/></div>
+            <div class="fg"><label>Confirm Password</label><input type="password" id="rPass2" placeholder="Repeat password"/></div>
+          </div>
+          <button class="auth-submit-btn" onclick="doRegister()">Create My Account</button>
+          <div class="or-line">or continue with</div>
+          <div class="social-row">
+            <button class="social-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+            <button class="social-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
+          </div>
+          <div class="auth-note">Have an account? <a onclick="switchAuthTab('login')">Login here</a> · <a onclick="showPage('home')" style="color:var(--muted)">← Back to Shop</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFILE PAGE ===== -->
+<div id="pg-profile" class="page">
+  <div class="profile-page">
+    <div class="profile-hero" id="profileHero">
+      <div class="profile-avatar-big" id="profileAvatarBig" onclick="showPage('profile')"></div>
+      <div class="profile-hero-info">
+        <h2 id="profileHeroName">My Profile</h2>
+        <p id="profileHeroEmail"></p>
+        <div class="joined">Member since 2025</div>
+      </div>
+      <button class="back-btn" style="margin-left:auto" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Shop</button>
+    </div>
+    <div class="profile-layout">
+      <div class="profile-nav">
+        <div class="pnav-item active" onclick="switchPTab('info',this)"><i class="fas fa-user"></i> My Profile</div>
+        <div class="pnav-item" onclick="switchPTab('orders',this)"><i class="fas fa-box"></i> My Orders</div>
+        <div class="pnav-item" onclick="switchPTab('address',this)"><i class="fas fa-map-marker-alt"></i> Address</div>
+        <div class="pnav-item" onclick="switchPTab('security',this)"><i class="fas fa-lock"></i> Security</div>
+      </div>
+      <div class="profile-content">
+        <!-- MY PROFILE -->
+        <div class="ptab-pane active" id="ptab-info">
+          <h3>Personal Information</h3>
+          <div class="profile-grid">
+            <div class="fg"><label>First Name</label><input type="text" id="pFirst"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" id="pLast"/></div>
+            <div class="fg"><label>Email Address</label><input type="email" id="pEmail"/></div>
+            <div class="fg"><label>Phone Number</label><input type="tel" id="pPhone"/></div>
+            <div class="fg"><label>Date of Birth</label><input type="date" id="pDob"/></div>
+            <div class="fg"><label>Gender</label>
+              <select id="pGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
+            </div>
+          </div>
+          <div class="fg" style="margin-top:4px"><label>About Me (Bio)</label><textarea id="pBio" placeholder="Tell us a little about yourself..."></textarea></div>
+          <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+        </div>
+        <!-- ORDERS -->
+        <div class="ptab-pane" id="ptab-orders">
+          <h3>My Orders</h3>
+          <div id="ordersList"></div>
+        </div>
+        <!-- ADDRESS -->
+        <div class="ptab-pane" id="ptab-address">
+          <h3>Delivery Address</h3>
+          <div class="profile-grid">
+            <div class="fg"><label>Street Address</label><input type="text" id="aStreet" placeholder="12 Lagos Crescent"/></div>
+            <div class="fg"><label>City</label><input type="text" id="aCity" placeholder="Lagos"/></div>
+            <div class="fg"><label>State</label><input type="text" id="aState" placeholder="Lagos State"/></div>
+            <div class="fg"><label>ZIP / Postal Code</label><input type="text" id="aZip" placeholder="100001"/></div>
+          </div>
+          <div class="fg"><label>Delivery Instructions</label><textarea id="aNote" placeholder="E.g. gate colour, landmark, floor..."></textarea></div>
+          <button class="save-btn" onclick="saveAddress()">Save Address</button>
+        </div>
+        <!-- SECURITY -->
+        <div class="ptab-pane" id="ptab-security">
+          <h3>Security Settings</h3>
+          <div class="fg"><label>Current Password</label><input type="password" id="sCurrPass" placeholder="Your current password"/></div>
+          <div class="fg"><label>New Password</label><input type="password" id="sNewPass" placeholder="New password"/></div>
+          <div class="fg"><label>Confirm New Password</label><input type="password" id="sConfPass" placeholder="Repeat new password"/></div>
+          <button class="save-btn" onclick="changePW()">Update Password</button>
+          <hr style="margin:20px 0;border:none;border-top:1px solid var(--border)"/>
+          <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cpanel-head"><h3>🛒 Your Cart</h3><button class="close-x" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cpanel-body" id="cartBody"></div>
+  <div class="cpanel-foot" id="cartFoot"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="data/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
